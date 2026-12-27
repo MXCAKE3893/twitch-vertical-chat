@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>Twitch Vertical Chat</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      width: 260px;
+      margin: 0;
+      padding: 16px;
+      box-sizing: border-box;
+      background: #18181b;
+      color: #efeff1;
+      font: 13px/1.5 sans-serif;
+    }
+    h1 { margin: 0 0 12px; font-size: 15px; }
+    label { display: block; margin: 12px 0 6px; }
+    input[type="checkbox"] { margin-right: 8px; }
+    input[type="range"] { width: 100%; }
+    output { float: right; color: #a970ff; }
+    p { margin: 12px 0 0; color: #adadb8; font-size: 12px; }
+    #status { min-height: 18px; margin-top: 8px; color: #a970ff; }
+  </style>
+</head>
+<body>
+  <h1><img src="assets/icon-32.png" width="22" height="22" alt="" style="vertical-align:middle"> Twitch Vertical Chat</h1>
+  <label>
+    <input id="enabled" type="checkbox">
+    狭いシアターモードで縦配置にする
+  </label>
+  <label for="chatHeight">
+    チャットの希望高さ <output id="chatHeightValue">300px</output>
+  </label>
+  <input id="chatHeight" type="range" min="300" max="480" step="10" value="300">
+  <p>横長のときはチャットを右に戻します。通常モードと全画面は変更しません。</p>
+  <label><input id="backgroundAds" type="checkbox">広告中は配信の小窓を拡大</label>
+  <p>シアターモードで小窓があるときのみ広告を消音し、配信を手前に表示します。</p>
+  <div id="status" role="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
